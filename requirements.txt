@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-dotenv
+llama-index-core
+llama-index-llms-groq
+llama-index-embeddings-huggingface
+openai==1.47.0

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samvidhan Sahayak - 🇮🇳</title>
+    <!-- Tab Favicon Logo -->
+    <link rel="shortcut icon" href="/static/logo.jpg" type="image/jpeg">
+    <style>
+        /* Base page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        /* Full Page Chat Container */
+        .chat-container {
+            width: 100%;
+            height: 100vh;
+            background-color: #f5f6f8; /* Off-white background */
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 1. Clean Header (Top Bar) */
+        .chat-header {
+            background-color: #FF9933; /* Saffron (Tiranga Top Band) */
+            color: #ffffff; /* White text */
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-logo {
+            height: 38px;
+            width: auto;
+            border-radius: 6px;
+            background-color: #ffffff;
+            padding: 2px;
+        }
+
+        /* Navigation Bar (Tabs Selector) */
+        .navbar {
+            background-color: #ffffff; /* White (Tiranga Middle Band) */
+            display: flex;
+            border-bottom: 2px solid #000080; /* Navy Blue (Ashoka Chakra) */
+        }
+
+        .nav-link {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            color: #555555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: #000080;
+            background-color: rgba(0, 0, 128, 0.02);
+        }
+
+        /* Active tab indicator (Navy Blue) */
+        .nav-link.active {
+            color: #000080; /* Navy Blue */
+            border-bottom-color: #000080;
+            background-color: rgba(0, 0, 128, 0.05);
+        }
+
+        /* Toggle Sections (Visible by default) */
+        #chat-section {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Info Section Container (Hidden by default) */
+        #info-section {
+            display: none;
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f5f6f8;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        /* Emergency Section Container (Hidden by default) */
+        #emergency-section {
+            display: none;
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f5f6f8;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        /* 2. Chat Box Messages Area */
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        /* Message Bubble Layout styling */
+        .message {
+            margin: 12px 0;
+            display: flex;
+            width: 100%;
+        }
+
+        /* Bot Messages (Left aligned) */
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        /* User Messages (Right aligned) */
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        /* Message Bubble Base style */
+        .message-text {
+            max-width: 75%;
+            padding: 12px 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            border-radius: 16px;
+        }
+
+        /* Bot Messages: White bubble with shadow, dark grey text */
+        .message.bot .message-text {
+            background-color: #ffffff;
+            color: #2b2b2b;
+            border-bottom-left-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e9ecef;
+        }
+
+        /* User Messages: Saffron/Muted Orange bubble with white text */
+        .message.user .message-text {
+            background-color: #FF9933; /* Official Saffron */
+            color: #ffffff;
+            border-bottom-right-radius: 2px;
+            box-shadow: 0 2px 5px rgba(255, 153, 51, 0.2);
+        }
+
+        /* 3. Input Section (Bottom Sticky Bar) */
+        .input-area-bg {
+            background-color: #ffffff; /* White background */
+            border-top: 1px solid #e0e0e0;
+            width: 100%;
+        }
+
+        .input-area {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        /* Rounded Input Box */
+        .input-area input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid #cccccc;
+            border-radius: 24px; /* Fully rounded/gol borders */
+            outline: none;
+            font-size: 14px;
+            background-color: #fafafa;
+        }
+
+        .input-area input:focus {
+            border-color: #138808; /* Tiranga Green */
+            background-color: #ffffff;
+        }
+
+        /* Solid Send Button (Tiranga Green) */
+        .input-area button {
+            background-color: #138808; /* Green */
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            margin-left: 10px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s ease;
+        }
+
+        .input-area button:hover {
+            background-color: #0e6606;
+        }
+
+        /* Constitutional Info Tab styling */
+        .info-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Suggestion Chips styling */
+        .suggestions-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .suggestion-chip {
+            background-color: #ffffff;
+            border: 1px solid #000080;
+            color: #000080;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-chip:hover {
+            background-color: #000080;
+            color: #ffffff;
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: #000080; /* Navy Blue */
+            border-bottom: 2px solid #FF9933; /* Saffron */
+            padding-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .info-card p {
+            font-size: 13px;
+            color: #444444;
+            line-height: 1.4;
+            margin: 8px 0;
+        }
+
+        .info-card ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 13px;
+            color: #444444;
+        }
+
+        .info-card li {
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <!-- 1. Header (Top Bar) -->
+        <div class="chat-header">
+            <img src="/static/logo.jpg" alt="ICA Logo" class="header-logo">
+            <span>Samvidhan Sahayak 🇮🇳</span>
+        </div>
+
+        <!-- Navigation Bar (Tabs) -->
+        <div class="navbar">
+            <a href="#" id="chat-tab" class="nav-link active" onclick="showTab('chat')">Chat</a>
+            <a href="#" id="info-tab" class="nav-link" onclick="showTab('info')">Samvidhan Info</a>
+            <a href="#" id="emergency-tab" class="nav-link" onclick="showTab('emergency')">Helpline 🚨</a>
+        </div>
+
+        <!-- Chat Section (Default Panel) -->
+        <div id="chat-section">
+            <!-- Chat Box Area -->
+            <div class="chat-box" id="chat-box">
+                <div class="message bot">
+                    <div class="message-text">
+                        <p style="margin: 0 0 10px 0;">Namaste! Main <strong>Samvidhan Sahayak</strong> hoon. Main aapki kya sahayata kar sakta hoon? Aap apna sawaal niche pooch sakte hain ya upar **Samvidhan Info** tab dekh sakte hain.</p>
+                        <p style="margin: 15px 0 8px 0; font-weight: bold; color: #000080; font-size: 13px;">Sujhav (Suggested Questions):</p>
+                        <div class="suggestions-container">
+                            <button class="suggestion-chip" onclick="askSuggestion('Article 14 kya hai?')">Article 14 kya hai?</button>
+                            <button class="suggestion-chip" onclick="askSuggestion('Fundamental Rights kya hain?')">Fundamental Rights kya hain?</button>
+                            <button class="suggestion-chip" onclick="askSuggestion('Uniform Civil Code (Art 44) kya hai?')">Uniform Civil Code kya hai?</button>
+                            <button class="suggestion-chip" onclick="askSuggestion('Article 21A (Right to Education) kya hai?')">RTE (Article 21A) kya hai?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Input Section -->
+            <div class="input-area-bg">
+                <div class="input-area">
+                    <input type="text" id="user-input" placeholder="Apna sawal yahan likhein..." autocomplete="off">
+                    <button onclick="sendMessage()">Bhejein ➤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Constitutional Info Section (Hidden Panel) -->
+        <div id="info-section">
+            <!-- Preamble Card -->
+            <div class="info-card">
+                <h3>Preamble (Prastavana) 📜</h3>
+                <p><strong>"We, The People of India..."</strong></p>
+                <p>Constitution ka Preamble India ko ek Sovereign, Socialist, Secular, Democratic, aur Republic ghoshit karta hai. Yeh sabhi citizens ko Justice, Liberty, Equality, aur Fraternity guarantee karta hai.</p>
+            </div>
+
+            <!-- Fundamental Rights & Duties -->
+            <div class="info-card">
+                <h3>Fundamental Rights & Duties 🛡️</h3>
+                <p><strong>Article 14:</strong> Equality before the law and equal protection of laws.</p>
+                <p><strong>Article 19:</strong> Protection of six basic freedoms (e.g., speech, assembly, movement).</p>
+                <p><strong>Article 21:</strong> Protection of life and personal liberty.</p>
+                <p><strong>Article 21A:</strong> Right to free and compulsory education for children (ages 6–14).</p>
+                <p><strong>Article 32:</strong> Right to constitutional remedies (allows citizens to approach the Supreme Court if rights are violated).</p>
+                <p><strong>Article 51A:</strong> Fundamental Duties of citizens.</p>
+            </div>
+
+            <!-- Directive Principles of State Policy -->
+            <div class="info-card">
+                <h3>Directive Principles of State Policy 📋</h3>
+                <p><strong>Article 40:</strong> Organization of village panchayats as units of self-government.</p>
+                <p><strong>Article 44:</strong> Directive for the state to secure a Uniform Civil Code.</p>
+            </div>
+
+            <!-- The Executive & Parliament -->
+            <div class="info-card">
+                <h3>The Executive & Parliament 🏛️</h3>
+                <p><strong>Article 72:</strong> Power of the President to grant pardons and suspend or commute sentences.</p>
+                <p><strong>Article 74:</strong> Establishes the Council of Ministers (headed by the Prime Minister) to aid and advise the President.</p>
+                <p><strong>Article 110:</strong> Definition of a "Money Bill" in Parliament.</p>
+                <p><strong>Article 112:</strong> Mandates the presentation of the Annual Financial Statement (the Union Budget).</p>
+            </div>
+
+            <!-- The Judiciary -->
+            <div class="info-card">
+                <h3>The Judiciary ⚖️</h3>
+                <p><strong>Article 124:</strong> Establishment and constitution of the Supreme Court of India.</p>
+                <p><strong>Article 143:</strong> Power of the President to consult the Supreme Court on matters of public importance.</p>
+                <p><strong>Article 226:</strong> Power of High Courts to issue writs for the enforcement of Fundamental Rights and other purposes.</p>
+            </div>
+
+            <!-- Independent Bodies -->
+            <div class="info-card">
+                <h3>Independent Bodies 🏢</h3>
+                <p><strong>Article 148:</strong> Appointment and duties of the Comptroller and Auditor General of India (CAG).</p>
+                <p><strong>Article 280:</strong> Establishment of the Finance Commission to distribute tax revenues between the Union and States.</p>
+                <p><strong>Article 324:</strong> Vests the superintendence, direction, and control of elections in the Election Commission.</p>
+            </div>
+
+            <!-- Emergencies & Amendments -->
+            <div class="info-card">
+                <h3>Emergencies & Amendments 🚨</h3>
+                <p><strong>Article 352:</strong> Proclamation of a National Emergency (due to war, external aggression, or armed rebellion).</p>
+                <p><strong>Article 368:</strong> The procedure and power of Parliament to amend the Constitution.</p>
+            </div>
+        </div>
+
+        <!-- Emergency Helpline Section (Hidden Panel) -->
+        <div id="emergency-section">
+            <!-- 112 Card -->
+            <div class="info-card" style="border-left: 5px solid #d9534f;">
+                <h3>National Emergency Number (All-in-One) 📞</h3>
+                <p style="font-size: 18px; font-weight: bold; color: #d9534f; margin: 5px 0;">Call: 112</p>
+                <p>Police, Fire, and Ambulance services ke liye single emergency helpline number hai. Yeh pure desh me operational hai.</p>
+            </div>
+
+            <!-- Police & Fire -->
+            <div class="info-card">
+                <h3>Police & Fire Helpline 🚓🚒</h3>
+                <p><strong>Police Control Room:</strong> Call 100</p>
+                <p><strong>Fire Service:</strong> Call 101</p>
+            </div>
+
+            <!-- Medical & Ambulance -->
+            <div class="info-card">
+                <h3>Medical & Ambulance Helpline 🚑</h3>
+                <p><strong>Ambulance Helpline:</strong> Call 102 / 108</p>
+            </div>
+
+            <!-- Women Safety Card -->
+            <div class="info-card" style="border-left: 5px solid #ff9933;">
+                <h3>Women Safety Helpline 👩</h3>
+                <p><strong>Women Helpline (General):</strong> Call 1091</p>
+                <p><strong>Women Helpline (Domestic Abuse):</strong> Call 181</p>
+            </div>
+
+            <!-- Child Safety Card -->
+            <div class="info-card">
+                <h3>Child Helpline 👶</h3>
+                <p><strong>Child Helpline (Childline India):</strong> Call 1098</p>
+                <p>Bachon ke abuse, safety, aur rescue ke liye 24x7 helpline number.</p>
+            </div>
+
+            <!-- Other Crucial Helplines -->
+            <div class="info-card">
+                <h3>Other Crucial Helplines 🌐</h3>
+                <p><strong>Cyber Crime Portal Helpline:</strong> Call 1930</p>
+                <p><strong>Senior Citizen Helpline (Elderline):</strong> Call 14567</p>
+                <p><strong>National Consumer Helpline:</strong> Call 1915</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+
+        // Navigation Tab Toggling Function
+        function showTab(tabName) {
+            const chatTab = document.getElementById('chat-tab');
+            const infoTab = document.getElementById('info-tab');
+            const emergencyTab = document.getElementById('emergency-tab');
+            
+            const chatSection = document.getElementById('chat-section');
+            const infoSection = document.getElementById('info-section');
+            const emergencySection = document.getElementById('emergency-section');
+
+            // Reset active states
+            chatTab.classList.remove('active');
+            infoTab.classList.remove('active');
+            emergencyTab.classList.remove('active');
+
+            // Reset display states
+            chatSection.style.display = 'none';
+            infoSection.style.display = 'none';
+            emergencySection.style.display = 'none';
+
+            if (tabName === 'chat') {
+                chatTab.classList.add('active');
+                chatSection.style.display = 'flex';
+            } else if (tabName === 'info') {
+                infoTab.classList.add('active');
+                infoSection.style.display = 'block';
+            } else if (tabName === 'emergency') {
+                emergencyTab.classList.add('active');
+                emergencySection.style.display = 'block';
+            }
+        }
+
+        // Listen for Enter key to trigger send
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Function to handle clicking on suggestion chips
+        function askSuggestion(questionText) {
+            userInput.value = questionText;
+            sendMessage();
+        }
+
+        // Function to handle message transmission
+        async function sendMessage() {
+            const messageText = userInput.value.trim();
+            if (messageText === '') return;
+
+            // Render user message bubble
+            appendMessage(messageText, 'user');
+            userInput.value = '';
+
+            try {
+                // Fetch reply from FastAPI server
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_id: 'user_session_1', message: messageText })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    // Render chatbot reply
+                    appendMessage(data.reply, 'bot');
+                } else {
+                    appendMessage("Error: Server se sahi response nahi mila.", 'bot');
+                }
+            } catch (error) {
+                appendMessage("Error: Network connection me koi samasya hai.", 'bot');
+                console.error("Fetch error:", error);
+            }
+        }
+
+        // Helper function to append bubbles to chat area
+        function appendMessage(text, sender) {
+            const messageWrapper = document.createElement('div');
+            messageWrapper.className = 'message ' + sender; // 'message user' or 'message bot'
+
+            const textBubble = document.createElement('div');
+            textBubble.className = 'message-text';
+            
+            // Simple markdown-style formatting check for bot responses
+            if (sender === 'bot') {
+                // Convert double-asterisks (bold) into HTML <strong> tags
+                let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                // Convert newlines into line breaks
+                formattedText = formattedText.replace(/\n/g, '<br>');
+                textBubble.innerHTML = formattedText;
+            } else {
+                textBubble.textContent = text;
+            }
+
+            messageWrapper.appendChild(textBubble);
+            chatBox.appendChild(messageWrapper);
+
+            // Auto scroll container to the bottom
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
