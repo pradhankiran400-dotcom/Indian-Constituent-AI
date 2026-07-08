@@ -307,6 +307,7 @@
             <a href="#" id="chat-tab" class="nav-link active" onclick="showTab('chat')">Chat</a>
             <a href="#" id="info-tab" class="nav-link" onclick="showTab('info')">Samvidhan Info</a>
             <a href="#" id="emergency-tab" class="nav-link" onclick="showTab('emergency')">Helpline 🚨</a>
+            <a href="#" id="gov-website-tab" class="nav-link" onclick="showTab('gov-website')">Other GOV. Website</a>
         </div>
 
         <!-- Chat Section (Default Panel) -->
@@ -440,6 +441,21 @@
                 <p><strong>National Consumer Helpline:</strong> Call 1915</p>
             </div>
         </div>
+
+        <div id="gov-website-section" style="display: none;">
+            <div class="info-card">
+                <h3>Important Government Websites 🌐</h3>
+                <p>Official aur trusted government portals ke liye yeh links use karein:</p>
+                <ul>
+                    <li><a href="https://www.india.gov.in" target="_blank" rel="noopener noreferrer">India.gov.in – National Portal of India</a></li>
+                    <li><a href="https://www.mygov.in" target="_blank" rel="noopener noreferrer">MyGov – Government initiatives and updates</a></li>
+                    <li><a href="https://www.india.gov.in/official-portal" target="_blank" rel="noopener noreferrer">Official Government Directory</a></li>
+                    <li><a href="https://eci.gov.in" target="_blank" rel="noopener noreferrer">Election Commission of India</a></li>
+                    <li><a href="https://loksabha.nic.in" target="_blank" rel="noopener noreferrer">Lok Sabha Secretariat</a></li>
+                    <li><a href="https://rajyasabha.nic.in" target="_blank" rel="noopener noreferrer">Rajya Sabha Secretariat</a></li>
+                </ul>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -451,22 +467,26 @@
             const chatTab = document.getElementById('chat-tab');
             const infoTab = document.getElementById('info-tab');
             const emergencyTab = document.getElementById('emergency-tab');
+            const govWebsiteTab = document.getElementById('gov-website-tab');
             
             const chatSection = document.getElementById('chat-section');
             const infoSection = document.getElementById('info-section');
             const emergencySection = document.getElementById('emergency-section');
+            const govWebsiteSection = document.getElementById('gov-website-section');
 
             // Reset active states
             chatTab.classList.remove('active');
             infoTab.classList.remove('active');
             emergencyTab.classList.remove('active');
+            govWebsiteTab.classList.remove('active');
 
             // Reset display states
             chatSection.style.display = 'none';
             infoSection.style.display = 'none';
             emergencySection.style.display = 'none';
+            govWebsiteSection.style.display = 'none';
 
-            if (tabName === 'chat') {
+            if (tabName === 'chat') { 
                 chatTab.classList.add('active');
                 chatSection.style.display = 'flex';
             } else if (tabName === 'info') {
@@ -475,15 +495,11 @@
             } else if (tabName === 'emergency') {
                 emergencyTab.classList.add('active');
                 emergencySection.style.display = 'block';
+            } else if (tabName === 'gov-website') {
+                govWebsiteTab.classList.add('active');
+                govWebsiteSection.style.display = 'block';
             }
         }
-
-        // Listen for Enter key to trigger send
-        userInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
-        });
 
         // Function to handle clicking on suggestion chips
         function askSuggestion(questionText) {
