@@ -230,6 +230,39 @@
             background-color: #0e6606;
         }
 
+        /* File upload label styled as a button */
+        .file-upload-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            margin-left: 8px;
+            background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+            border: 1px solid #d6eeda;
+            color: #138808;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            transition: background 0.15s ease, transform 0.08s ease;
+        }
+
+        .file-upload-label:hover {
+            background: #f1fbf2;
+            transform: translateY(-1px);
+        }
+
+        .file-upload-label::before {
+            content: "📎";
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .file-upload-label input[type="file"] {
+            display: none;
+        }
+
         /* Constitutional Info Tab styling */
         .info-card {
             background-color: #ffffff;
@@ -332,6 +365,10 @@
             <div class="input-area-bg">
                 <div class="input-area">
                     <input type="text" id="user-input" placeholder="Apna sawal yahan likhein..." autocomplete="off">
+                    <label for="file-input" class="file-upload-label" style="margin-left:8px;">
+                        <input type="file" id="file-input" style="display:none">
+                        File Upload🗃️
+                    </label>
                     <button onclick="sendMessage()">Bhejein ➤</button>
                 </div>
             </div>
@@ -461,6 +498,7 @@
     <script>
         const chatBox = document.getElementById('chat-box');
         const userInput = document.getElementById('user-input');
+        const fileInput = document.getElementById('file-input');
 
         // Navigation Tab Toggling Function
         function showTab(tabName) {
@@ -507,26 +545,41 @@
             sendMessage();
         }
 
-        // Function to handle message transmission
+        // Function to handle message transmission (supports optional file upload)
         async function sendMessage() {
             const messageText = userInput.value.trim();
-            if (messageText === '') return;
+            const file = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
 
-            // Render user message bubble
-            appendMessage(messageText, 'user');
+            if (messageText === '' && !file) return;
+
+            // Show user message or file name as confirmation
+            const userBubbleText = messageText || (file ? `File: ${file.name}` : '');
+            appendMessage(userBubbleText, 'user');
             userInput.value = '';
+            if (fileInput) fileInput.value = '';
 
             try {
-                // Fetch reply from FastAPI server
-                const response = await fetch('/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ session_id: 'user_session_1', message: messageText })
-                });
+                let response;
+                if (file) {
+                    const formData = new FormData();
+                    formData.append('session_id', 'user_session_1');
+                    formData.append('message', messageText);
+                    formData.append('file', file);
+
+                    response = await fetch('/chat', {
+                        method: 'POST',
+                        body: formData
+                    });
+                } else {
+                    response = await fetch('/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ session_id: 'user_session_1', message: messageText })
+                    });
+                }
 
                 if (response.ok) {
                     const data = await response.json();
-                    // Render chatbot reply
                     appendMessage(data.reply, 'bot');
                 } else {
                     appendMessage("Error: Server se sahi response nahi mila.", 'bot');
